@@ -9,7 +9,9 @@
             <h1>Véhicules</h1>
             <p class="page-subtitle">Consultez et gérez les véhicules enregistrés.</p>
         </div>
-        <a class="button button-primary" href="{% url 'vehicule_create' %}">+ Créer un véhicule</a>
+        {% if user.is_authenticated %}
+            <a class="button button-primary" href="{% url 'vehicule_create' %}">+ Créer un véhicule</a>
+        {% endif %}
     </div>
     <section class="panel">
         {% if vehicules %}
@@ -24,10 +26,14 @@
                                 <td>{{ vehicule.capacite_kg }} kg</td>
                                 <td>{% if vehicule.disponible %}Disponible{% else %}Indisponible{% endif %}</td>
                                 <td>{{ vehicule.entreprise }}</td>
-                                <td class="table-actions">
-                                    <a href="{% url 'vehicule_update' pk=vehicule.pk %}">Modifier</a>
-                                    <a class="text-danger" href="{% url 'vehicule_delete' pk=vehicule.pk %}">Supprimer</a>
-                                </td>
+                                {% if user.is_authenticated %}
+                                    <td class="table-actions">
+                                        <a href="{% url 'vehicule_update' pk=vehicule.pk %}">Modifier</a>
+                                        <a class="text-danger" href="{% url 'vehicule_delete' pk=vehicule.pk %}">Supprimer</a>
+                                    </td>
+                                {% else %}
+                                    <td></td>
+                                {% endif %}
                             </tr>
                         {% endfor %}
                     </tbody>
@@ -37,7 +43,9 @@
             <div class="empty-state">
                 <h3>Aucun véhicule pour le moment</h3>
                 <p>Ajoutez un véhicule pour commencer.</p>
-                <a class="button button-primary" href="{% url 'vehicule_create' %}">Créer un véhicule</a>
+                {% if user.is_authenticated %}
+                    <a class="button button-primary" href="{% url 'vehicule_create' %}">Créer un véhicule</a>
+                {% endif %}
             </div>
         {% endif %}
     </section>

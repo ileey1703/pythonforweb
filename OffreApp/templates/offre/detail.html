@@ -17,7 +17,9 @@
         </dl>
         <div class="panel-actions">
             <a class="button button-secondary" href="{% url 'offre_list' %}">Retour aux offres</a>
-            <a class="button button-primary" href="{% url 'offre_update' pk=offre.pk %}">Modifier l'offre</a>
+            {% if user.is_authenticated %}
+                <a class="button button-primary" href="{% url 'offre_update' pk=offre.pk %}">Modifier l'offre</a>
+            {% endif %}
         </div>
     </section>
 {% endblock %}

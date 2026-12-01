@@ -9,6 +9,7 @@ from .forms import ExpeditionForm
 from django.urls import reverse_lazy
 from .models import Expedition
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.decorators import login_required
 
 
 # Create your views here.
@@ -23,6 +24,7 @@ def listExpedition(request):
 def detailExpedition(request, pk):
     expedition= Expedition.objects.get(pk=pk)
     return render(request, 'expedition/detail.html',{"expedition":expedition})
+@login_required
 def deleteExpedition(request, pk):
     expedition= Expedition.objects.get(pk=pk)
     expedition.delete()
@@ -37,12 +39,12 @@ class DetailExpedition(DetailView):
     model=Expedition
     template_name='expedition/detail.html'
     context_object_name='expedition'
-class DeleteExpedition(DeleteView):
+class DeleteExpedition(LoginRequiredMixin, DeleteView):
     model=Expedition
     template_name='expedition/delete.html'
     success_url=reverse_lazy('listclass')
 
-class CreateExpedition(CreateView):
+class CreateExpedition(LoginRequiredMixin, CreateView):
     model=Expedition
     template_name='expedition/forms.html'
     #fields="__all__"

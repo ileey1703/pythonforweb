@@ -19,7 +19,7 @@ class EntrepriseDetail(DetailView):
     context_object_name = "entreprise"
 
 
-class EntrepriseCreate(CreateView):
+class EntrepriseCreate(LoginRequiredMixin, CreateView):
     model = Entreprise
     form_class = EntrepriseForm
     template_name = "crud/form.html"

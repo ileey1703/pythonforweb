@@ -9,7 +9,9 @@
             <h1>Entreprises</h1>
             <p class="page-subtitle">Consultez et gérez les entreprises enregistrées.</p>
         </div>
-        <a class="button button-primary" href="{% url 'entreprise_create' %}">+ Créer une entreprise</a>
+        {% if user.is_authenticated %}
+            <a class="button button-primary" href="{% url 'entreprise_create' %}">+ Créer une entreprise</a>
+        {% endif %}
     </div>
     <section class="panel">
         {% if entreprises %}
@@ -23,10 +25,14 @@
                                 <td>{{ entreprise.matricule_fiscal }}</td>
                                 <td>{{ entreprise.get_type_entreprise_display }}</td>
                                 <td>{{ entreprise.gerant }}</td>
-                                <td class="table-actions">
-                                    <a href="{% url 'entreprise_update' pk=entreprise.pk %}">Modifier</a>
-                                    <a class="text-danger" href="{% url 'entreprise_delete' pk=entreprise.pk %}">Supprimer</a>
-                                </td>
+                                {% if user.is_authenticated %}
+                                    <td class="table-actions">
+                                        <a href="{% url 'entreprise_update' pk=entreprise.pk %}">Modifier</a>
+                                        <a class="text-danger" href="{% url 'entreprise_delete' pk=entreprise.pk %}">Supprimer</a>
+                                    </td>
+                                {% else %}
+                                    <td></td>
+                                {% endif %}
                             </tr>
                         {% endfor %}
                     </tbody>
@@ -36,7 +42,9 @@
             <div class="empty-state">
                 <h3>Aucune entreprise pour le moment</h3>
                 <p>Créez une entreprise pour commencer.</p>
-                <a class="button button-primary" href="{% url 'entreprise_create' %}">Créer une entreprise</a>
+                {% if user.is_authenticated %}
+                    <a class="button button-primary" href="{% url 'entreprise_create' %}">Créer une entreprise</a>
+                {% endif %}
             </div>
         {% endif %}
     </section>

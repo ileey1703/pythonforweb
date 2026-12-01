@@ -1,5 +1,6 @@
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
+from django.contrib.auth.mixins import LoginRequiredMixin
 
 from .forms import VehiculeForm
 from .models import Vehicule
@@ -17,7 +18,7 @@ class VehiculeDetail(DetailView):
     context_object_name = "vehicule"
 
 
-class VehiculeCreate(CreateView):
+class VehiculeCreate(LoginRequiredMixin, CreateView):
     model = Vehicule
     form_class = VehiculeForm
     template_name = "crud/form.html"
@@ -29,7 +30,7 @@ class VehiculeCreate(CreateView):
     }
 
 
-class VehiculeUpdate(UpdateView):
+class VehiculeUpdate(LoginRequiredMixin, UpdateView):
     model = Vehicule
     form_class = VehiculeForm
     template_name = "crud/form.html"
@@ -41,7 +42,7 @@ class VehiculeUpdate(UpdateView):
     }
 
 
-class VehiculeDelete(DeleteView):
+class VehiculeDelete(LoginRequiredMixin, DeleteView):
     model = Vehicule
     template_name = "crud/delete.html"
     success_url = reverse_lazy("vehicule_list")

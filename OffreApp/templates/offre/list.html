@@ -9,7 +9,9 @@
             <h1>Offres</h1>
             <p class="page-subtitle">Consultez et gérez les offres de transport.</p>
         </div>
-        <a class="button button-primary" href="{% url 'offre_create' %}">+ Créer une offre</a>
+        {% if user.is_authenticated %}
+            <a class="button button-primary" href="{% url 'offre_create' %}">+ Créer une offre</a>
+        {% endif %}
     </div>
     <section class="panel">
         {% if offres %}
@@ -25,10 +27,14 @@
                                 <td>{{ offre.prix }}</td>
                                 <td>{{ offre.delai_jours }} jours</td>
                                 <td>{{ offre.get_statut_display }}</td>
-                                <td class="table-actions">
-                                    <a href="{% url 'offre_update' pk=offre.pk %}">Modifier</a>
-                                    <a class="text-danger" href="{% url 'offre_delete' pk=offre.pk %}">Supprimer</a>
-                                </td>
+                                {% if user.is_authenticated %}
+                                    <td class="table-actions">
+                                        <a href="{% url 'offre_update' pk=offre.pk %}">Modifier</a>
+                                        <a class="text-danger" href="{% url 'offre_delete' pk=offre.pk %}">Supprimer</a>
+                                    </td>
+                                {% else %}
+                                    <td></td>
+                                {% endif %}
                             </tr>
                         {% endfor %}
                     </tbody>
@@ -38,7 +44,9 @@
             <div class="empty-state">
                 <h3>Aucune offre pour le moment</h3>
                 <p>Créez une offre de transport pour commencer.</p>
-                <a class="button button-primary" href="{% url 'offre_create' %}">Créer une offre</a>
+                {% if user.is_authenticated %}
+                    <a class="button button-primary" href="{% url 'offre_create' %}">Créer une offre</a>
+                {% endif %}
             </div>
         {% endif %}
     </section>

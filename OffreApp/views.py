@@ -1,5 +1,6 @@
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
+from django.contrib.auth.mixins import LoginRequiredMixin
 
 from .forms import OffreForm
 from .models import offre
@@ -17,7 +18,7 @@ class OffreDetail(DetailView):
     context_object_name = "offre"
 
 
-class OffreCreate(CreateView):
+class OffreCreate(LoginRequiredMixin, CreateView):
     model = offre
     form_class = OffreForm
     template_name = "crud/form.html"
@@ -29,7 +30,7 @@ class OffreCreate(CreateView):
     }
 
 
-class OffreUpdate(UpdateView):
+class OffreUpdate(LoginRequiredMixin, UpdateView):
     model = offre
     form_class = OffreForm
     template_name = "crud/form.html"
@@ -41,7 +42,7 @@ class OffreUpdate(UpdateView):
     }
 
 
-class OffreDelete(DeleteView):
+class OffreDelete(LoginRequiredMixin, DeleteView):
     model = offre
     template_name = "crud/delete.html"
     success_url = reverse_lazy("offre_list")

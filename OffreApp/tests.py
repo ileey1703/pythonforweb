@@ -75,6 +75,22 @@ class OffreAdminAndAcceptanceTests(TestCase):
             vehicule=self.vehicule_2,
         )
 
+    def test_mutation_views_require_authentication(self):
+        urls = [
+            reverse("offre_create"),
+            reverse("offre_update", args=[self.offre_acceptee.pk]),
+            reverse("offre_delete", args=[self.offre_acceptee.pk]),
+        ]
+
+        for url in urls:
+            with self.subTest(url=url):
+                response = self.client.get(url)
+                self.assertRedirects(
+                    response,
+                    f"{reverse('login')}?next={url}",
+                    fetch_redirect_response=False,
+                )
+
     def test_accepting_offer_updates_expedition_and_refuses_other_offers(self):
         self.offre_acceptee.statut = "a"
         self.offre_acceptee.full_clean()

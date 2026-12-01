@@ -15,7 +15,9 @@
         </dl>
         <div class="panel-actions">
             <a class="button button-secondary" href="{% url 'entreprise_list' %}">Retour aux entreprises</a>
-            <a class="button button-primary" href="{% url 'entreprise_update' pk=entreprise.pk %}">Modifier l'entreprise</a>
+            {% if user.is_authenticated %}
+                <a class="button button-primary" href="{% url 'entreprise_update' pk=entreprise.pk %}">Modifier l'entreprise</a>
+            {% endif %}
         </div>
     </section>
 {% endblock %}
