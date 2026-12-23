@@ -48,6 +48,7 @@ INSTALLED_APPS = [
 REST_FRAMEWORK = {
 # ... filtres et pagination du workshop précédent : à conserver ...
 'DEFAULT_AUTHENTICATION_CLASSES': [
+'rest_framework_simplejwt.authentication.JWTAuthentication',
 'rest_framework.authentication.TokenAuthentication',
 'rest_framework.authentication.SessionAuthentication',
 'rest_framework.authentication.BasicAuthentication',
@@ -55,6 +56,10 @@ REST_FRAMEWORK = {
 'DEFAULT_PERMISSION_CLASSES': [
 'rest_framework.permissions.IsAuthenticated',
 ],
+}
+
+SIMPLE_JWT = {
+    "USER_ID_FIELD": "user_id",
 }
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',

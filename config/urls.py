@@ -25,6 +25,7 @@ from EntrepriseApp.api_views import EntrepriseViewSet
 from OffreApp.api_views import OffreViewSet
 
 from rest_framework.authtoken.views import obtain_auth_token
+from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
 router=DefaultRouter()
 router.register("expeditions", ExpeditionViewSet)
@@ -44,6 +45,8 @@ urlpatterns = [
     path('api/', include(router.urls)),
     path('api-auth/', include('rest_framework.urls')),
     path('api/auth/token/', obtain_auth_token),
+    path('api/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
+    path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
 
 
 ]
